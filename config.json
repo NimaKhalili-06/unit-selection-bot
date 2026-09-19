@@ -1,7 +1,8 @@
 {
-  "auth_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50SWQiOiI0MDQxMDU4MTgiLCJjcmVhdGVkQXQiOjE3ODk2MDg1NDg4OTQsInN1cGVyVXNlciI6ZmFsc2UsImlhdCI6MTc4OTYwODU0OH0.wy1EwWNEQOTUALGxhRa-JLgcCZW9b2Zp78PuHTEwN1A",
-  "target_time": "2026-09-17 2:26:00.000",
-  "network_offset_ms": 15,
+  "auth_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50SWQiOiI0MDQxMDU4MTgiLCJjcmVhdGVkQXQiOjE3ODk4MjY5MzQ3NjMsInN1cGVyVXNlciI6ZmFsc2UsImlhdCI6MTc4OTgyNjkzNH0.Ku5KGbcZxVNygXqR6h22vtYbBtbCOx4-rtsMrTo6234",
+  "target_time": "2026-09-19 18:00:00.000",
+  "network_offset_ms": 5,
+  "timezone": "Asia/Tehran",
   "courses": [
     {
       "course_id": "40103-1",
