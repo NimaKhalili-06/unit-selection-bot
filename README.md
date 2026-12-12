@@ -116,27 +116,6 @@ python sharif_reg_client_v4.py --force
 | T0-2s to T0 | Monotonic countdown, then silent spin loop, then **FIRE** |
 | T0+1s onward | Round-robin loop, keep going until done or deadline |
 
-## Funny Things That Actually Happened
-
-**The v1 bug:** It retried *everything* infinitely. Someone's config ran the full semester until the server got tired and literally refused connections. Learned that "give up" is underrated.
-
-**The v2 bug:** Warmed the socket with an authenticated GET. The rate limit doesn't care which endpoint, just that you sent something. First course on your list *always* got `REPEATED_REQUEST` until I realized the warm-up was the culprit. Six months of mystery solved in one commit.
-
-**The pace math:** 1.050 seems fine. It's not. Network jitter, kernel scheduling, DNS cache misses—they all eat milliseconds. 5 ms of headroom sounds paranoid until the millisecond you need it.
-
-**The "already registered" ambiguity:** The server returns the same `REPEATED_REQUEST` code for both "too fast" and "you already have this". The script now reads the message in both English and Persian to tell them apart. Because retrying a course you already took is how you hit the quota limit early.
-
-## Troubleshooting
-
-| Problem | Cause | Fix |
-|---|---|---|
-| First course always `REPEATED_REQUEST` | v2 or older, or browser tab still open | Update, close tabs, try again |
-| Every request is `REGISTRATION_TIME_LIMIT` | Wrong time or too-aggressive offset | Run `--sync`, check `timezone` |
-| Clock skew is several minutes off | Wrong timezone in config | Fix timezone, it's always the timezone |
-| `HTTP 401` mid-run | Token expired | Pull a fresh one from DevTools |
-| "Another instance running" | You launched it twice | Delete `.sharif_reg.lock` if it's stale |
-| Registered 2/3 and stopped | Hit the quota limit | Raise `quota_floor` or reduce retries |
-
 ## Why This Actually Works
 
 The server tells you exactly how long to wait: the tarpit is 1.050 seconds. Every request restarts that timer. So you want to send exactly 1.050 seconds apart and never closer. v2 would try to send faster and get throttled, v1 would retry infinitely and annoy the server, this one just *does it*.
@@ -145,15 +124,6 @@ The clock sync using HTTP `Date` headers is because precision NTP is hard to set
 
 The anonymous warm-up is the "aha" moment: one authenticated GET costs you a rate-limit lap. Warm the socket, then throw the auth header on the first POST instead, and suddenly the first request isn't burned.
 
-## What It Can't Do
-
-This gets you to the front of the line for an open seat. It doesn't create seats. If 40 people want 40 spots and you're 41st, no amount of milliseconds fixes that. But if there are 42 spots, you'll be 42 instead of 2.
-
-## The License & Disclaimer
-
-No warranty. This is faster than your finger and kinder to the server than previous versions, but if something goes wrong (network glitch, your clock is deeply broken, the server changed something), you might miss a course.
-
-Use it on your own account, with your own token, to register for your own courses. Don't point it at anyone else's registration, and don't try to break the rate limit "just to see." You'll lose a course finding out.
 
 This is a faster *finger*, not an exploit. Treat it accordingly.
 
